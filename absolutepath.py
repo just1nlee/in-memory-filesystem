@@ -177,3 +177,5 @@ class AbsolutePathName:
 
         return 0, "SUCCESS"
 
+    def mv(self, source, target, cwd): 
+        return 0, "SUCCESS"

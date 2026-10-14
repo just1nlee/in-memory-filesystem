@@ -32,6 +32,7 @@ class FSShell:
             'rm':            (self._cmd_rm,            2, "Error: rm requires one argument"),
             'lnh':           (self._cmd_lnh,           3, "Error: lnh requires two arguments"),
             'lns':           (self._cmd_lns,           3, "Error: lns requires two arguments"),
+            'mv':            (self._cmd_mv,           2, "Error: mv requires two arguments"),
         }
 
     def _cmd_showfsconfig(self):
@@ -256,6 +257,13 @@ class FSShell:
 
     def _cmd_rm(self, filename):
         i, errorcode = self.file_operations_object.unlink(self.cwd, filename)
+        if i == -1:
+            print("Error: " + errorcode + "\n")
+            return -1
+        return 0
+
+    def _cmd_mv(self, source, target):
+        i, errorcode = self.absolute_path_object.mv(source, target, self.cwd)
         if i == -1:
             print("Error: " + errorcode + "\n")
             return -1
