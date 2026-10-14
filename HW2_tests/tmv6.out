@@ -1,0 +1,25 @@
+[cwd=0]%
+[cwd=0]%
+[cwd=0]%
+[cwd=1]%
+[cwd=1]%
+Successfully appended 8 bytes.
+[cwd=1]%
+[cwd=0]%
+[3]:./
+[2]:d1/
+[1]:d2/
+[cwd=0]%
+[cwd=0]%
+[cwd=1]%
+[1]:./
+[3]:../
+[cwd=1]%
+[cwd=0]%
+[cwd=2]%
+[2]:./
+[3]:../
+[1]:f2
+[cwd=2]%
+crossdir
+[cwd=2]%

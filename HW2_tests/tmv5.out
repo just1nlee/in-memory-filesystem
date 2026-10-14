@@ -1,0 +1,23 @@
+[cwd=0]%
+Error: ERROR_MV_SOURCE_NOT_FOUND
+
+[cwd=0]%
+[cwd=0]%
+Error: ERROR_MV_SOURCE_DIR
+
+[cwd=0]%
+[cwd=0]%
+[cwd=0]%
+[cwd=0]%
+Error: ERROR_MV_TARGET_SYMLINK
+
+[cwd=0]%
+Error: ERROR_MV_TARGET_NOT_FOUND
+
+[cwd=0]%
+[5]:./
+[1]:d1/
+[1]:f1
+[1]:s1@ -> f1
+[1]:f2
+[cwd=0]%
