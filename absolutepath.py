@@ -178,4 +178,19 @@ class AbsolutePathName:
         return 0, "SUCCESS"
 
     def mv(self, source, target, cwd): 
+
+        logging.debug("AbsolutePathName::mv: source: " + str(source) + ", target: " + str(target) + ", cwd: " + str(cwd))
+
+        # Resolve source
+        source_inode_number = self.path_name_to_inode_number(source, cwd)
+        if source_inode_number == -1:
+            logging.debug("AbsolutePathName::mv: source does not exist")
+            return -1, "ERROR_MV_SOURCE_NOT_FOUND"            
+
+        source_inode = InodeNumber(cwd, self.file_name_object.raw_blocks, self.config)
+        source_inode.inode_number_to_inode()
+        if source_inode.inode.type == self.config.inode_type_dir:
+            logging.debug("AbsolutePathName::mv: source is a directory")
+            return -1, "ERROR_MV_SOURCE_DIR"
+
         return 0, "SUCCESS"
