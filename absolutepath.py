@@ -182,7 +182,8 @@ class AbsolutePathName:
         logging.debug("AbsolutePathName::mv: source: " + str(source) + ", target: " + str(target) + ", cwd: " + str(cwd))
 
         # Resolve source
-        source_inode_number = self.path_name_to_inode_number(source, cwd)
+        source_inode_number = self.general_path_to_inode_number(source, cwd)
+        print("target resolved to inode number:", source_inode_number)
         if source_inode_number == -1:
             logging.debug("AbsolutePathName::mv: source does not exist")
             return -1, "ERROR_MV_SOURCE_NOT_FOUND"            
@@ -194,22 +195,23 @@ class AbsolutePathName:
             return -1, "ERROR_MV_SOURCE_DIR"
 
         # Resolve target
-        target_inode_number = self.path_name_to_inode_number(target, cwd)
+        target_inode_number = self.general_path_to_inode_number(target, cwd)
+        print("target resolved to inode number:", target_inode_number)
         # Target does not exist
         # if target_inode_number == -1:
         #     logging.debug("AbsolutePathName::mv: target does not exist")
         #     return -1, "ERROR_MV_TARGET_NOT_FOUND"  
 
-        target_inode = InodeNumber(cwd, self.file_name_object.raw_blocks, self.config)
+        target_inode = InodeNumber(target_inode_number, self.file_name_object.raw_blocks, self.config)
         target_inode.inode_number_to_inode()
 
         # Target is file
         if target_inode.inode.type == self.config.inode_type_file:
-            print()
+            return -1, "Target is a file"
 
         # Target is directory
         if target_inode.inode.type == self.config.inode_type_dir:
-            print()
+            return -1, "Target is a dir"
 
         # Target is symlink
         if target_inode.inode.type == self.config.inode_type_sym:
