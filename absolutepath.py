@@ -187,7 +187,7 @@ class AbsolutePathName:
             logging.debug("AbsolutePathName::mv: source does not exist")
             return -1, "ERROR_MV_SOURCE_NOT_FOUND"            
 
-        source_inode = InodeNumber(cwd, self.file_name_object.raw_blocks, self.config)
+        source_inode = InodeNumber(source_inode_number, self.file_name_object.raw_blocks, self.config)
         source_inode.inode_number_to_inode()
         if source_inode.inode.type == self.config.inode_type_dir:
             logging.debug("AbsolutePathName::mv: source is a directory")
