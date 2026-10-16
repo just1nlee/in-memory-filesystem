@@ -32,7 +32,7 @@ class FSShell:
             'rm':            (self._cmd_rm,            2, "Error: rm requires one argument"),
             'lnh':           (self._cmd_lnh,           3, "Error: lnh requires two arguments"),
             'lns':           (self._cmd_lns,           3, "Error: lns requires two arguments"),
-            'mv':            (self._cmd_mv,           2, "Error: mv requires two arguments"),
+            'mv':            (self._cmd_mv,            3, "Error: mv requires two arguments"),
         }
 
     def _cmd_showfsconfig(self):
