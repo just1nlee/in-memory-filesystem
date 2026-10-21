@@ -62,6 +62,18 @@ class AbsolutePathName:
 
         return i
 
+    def _path_to_parent_and_name(self, path, cwd):
+
+        logging.debug("AbsolutePathName::_path_to_parent_and_name path: " + str(path) + ", cwd: " + str(cwd))
+
+        parent_dir_inode = None
+        name = None
+
+        i = self.general_path_to_inode_number(path, cwd)
+
+        return parent_dir_inode, name
+
+
     def hardlink(self, target, name, cwd):
 
         logging.debug("AbsolutePathName::hardlink: target: " + str(target) + ", name: " + str(name) + ", cwd: " + str(cwd))
@@ -183,7 +195,6 @@ class AbsolutePathName:
 
         # Resolve source
         source_inode_number = self.general_path_to_inode_number(source, cwd)
-        print("target resolved to inode number:", source_inode_number)
         if source_inode_number == -1:
             logging.debug("AbsolutePathName::mv: source does not exist")
             return -1, "ERROR_MV_SOURCE_NOT_FOUND"            
@@ -196,7 +207,6 @@ class AbsolutePathName:
 
         # Resolve target
         target_inode_number = self.general_path_to_inode_number(target, cwd)
-        print("target resolved to inode number:", target_inode_number)
         # Target does not exist
         # if target_inode_number == -1:
         #     logging.debug("AbsolutePathName::mv: target does not exist")
@@ -207,7 +217,19 @@ class AbsolutePathName:
 
         # Target is file
         if target_inode.inode.type == self.config.inode_type_file:
-            return -1, "Target is a file"
+            i, errorcode = self.file_operations_object.unlink(cwd, target)
+            if i == -1:
+                return -1, errorcode
+
+            i, errorcode = self.file_operations_object.link(target, source_inode_number, cwd)
+            if i == -1:
+                return -1, errorcode
+
+            i, errorcode = self.file_operations_object.unlink(cwd, source)
+            if i == -1:
+                return -1, errorcode
+
+            return 0, "SUCCESS"
 
         # Target is directory
         if target_inode.inode.type == self.config.inode_type_dir:
