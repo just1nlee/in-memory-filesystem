@@ -1,0 +1,23 @@
+# tmv4: Move a symlink (source is a symlink, target does not exist)
+# Verifies that mv on a symlink renames the link itself, preserving its target
+SERVERSTART(S0, "-nb 256 -bs 256 -port 8000")
+CLIENTSTART(C0, "-bs 256 -nb 256 -is 32 -ni 32 -cid 0 -port 8000")
+
+# Create a file and a symlink pointing to it
+SHELLRUN(C0, "create f1")
+SHELLRUN(C0, "append f1 viasym")
+SHELLRUN(C0, "lns f1 s1")
+SHELLRUN(C0, "ls")
+
+# Rename the symlink: s1 -> s2, target string unchanged
+SHELLRUN(C0, "mv s1 s2")
+SHELLRUN(C0, "ls")
+
+# Reading through the renamed symlink still resolves to f1's content
+SHELLRUN(C0, "cat s2")
+
+# Old name is gone
+SHELLRUN(C0, "cat s1")
+
+CLIENTKILL(C0)
+SERVERKILL(S0)

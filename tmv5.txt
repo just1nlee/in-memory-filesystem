@@ -1,0 +1,26 @@
+# tmv5: Error cases for mv
+# Verifies the four ERROR_MV_* paths
+SERVERSTART(S0, "-nb 256 -bs 256 -port 8000")
+CLIENTSTART(C0, "-bs 256 -nb 256 -is 32 -ni 32 -cid 0 -port 8000")
+
+# Source does not exist
+SHELLRUN(C0, "mv nope nowhere")
+
+# Source is a directory
+SHELLRUN(C0, "mkdir d1")
+SHELLRUN(C0, "mv d1 d2")
+
+# Target is a symlink
+SHELLRUN(C0, "create f1")
+SHELLRUN(C0, "lns f1 s1")
+SHELLRUN(C0, "create f2")
+SHELLRUN(C0, "mv f2 s1")
+
+# Target prefix directory does not exist
+SHELLRUN(C0, "mv f1 nodir/x")
+
+# Final listing — nothing should have moved
+SHELLRUN(C0, "ls")
+
+CLIENTKILL(C0)
+SERVERKILL(S0)

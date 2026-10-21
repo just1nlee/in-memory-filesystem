@@ -1,0 +1,19 @@
+[cwd=0]%
+[cwd=0]%
+Successfully appended 6 bytes.
+[cwd=0]%
+[cwd=0]%
+[3]:./
+[1]:f1
+[1]:s1@ -> f1
+[cwd=0]%
+[cwd=0]%
+[3]:./
+[1]:f1
+[1]:s2@ -> f1
+[cwd=0]%
+viasym
+[cwd=0]%
+Error: not found
+
+[cwd=0]%
