@@ -217,21 +217,16 @@ class AbsolutePathName:
         if source_inode.inode.type == self.config.inode_type_dir:
             logging.debug("AbsolutePathName::mv: source is a directory")
             return -1, "ERROR_MV_SOURCE_DIR"
+        source_parent_inode_number, source_basename = self._path_to_parent_and_name(source, cwd)
 
         # Resolve target
         target_inode_number = self.general_path_to_inode_number(target, cwd)
-
         # Target does not exist
         if target_inode_number == -1:
             target_parent_inode_number, target_basename = self._path_to_parent_and_name(target, cwd)
             if target_parent_inode_number == -1:
                 logging.debug("AbsolutePathName::mv: target does not exist")
                 return -1, "ERROR_MV_TARGET_NOT_FOUND"  
-
-            source_parent_inode_number, source_basename = self._path_to_parent_and_name(source, cwd)
-            if source_parent_inode_number == -1:
-                logging.debug("AbsolutePathName::mv: source does not exist")
-                return -1, "ERROR_MV_SOURCE_NOT_FOUND"  
 
             i, errorcode = self.file_operations_object.link(target_basename, source_inode_number, target_parent_inode_number)            
             if i == -1:
@@ -243,15 +238,22 @@ class AbsolutePathName:
 
         target_inode = InodeNumber(target_inode_number, self.file_name_object.raw_blocks, self.config)
         target_inode.inode_number_to_inode()
+        target_parent_inode_number, target_basename = self._path_to_parent_and_name(target, cwd)
+
+        # Target is symlink
+        if target_inode.inode.type == self.config.inode_type_sym:
+            logging.debug("AbsolutePathName::mv: target is a symlink")
+            return -1, "ERROR_MV_TARGET_SYMLINK"
+
+        # Check if source and target are the same
+        if source_parent_inode_number == target_parent_inode_number and source_basename == target_basename:
+            logging.debug("AbsolutePathName::mv: source and target are the same")
+            return 0, "SUCCESS"
 
         # Target is file
         if target_inode.inode.type == self.config.inode_type_file:
 
-            source_parent_inode_number, source_basename = self._path_to_parent_and_name(source, cwd)
-            target_parent_inode_number, target_basename = self._path_to_parent_and_name(target, cwd)
-
             i, errorcode = self.file_operations_object.unlink(target_parent_inode_number, target_basename)
-            
             if i == -1:
                 return -1, errorcode
 
@@ -268,8 +270,6 @@ class AbsolutePathName:
         # Target is directory
         if target_inode.inode.type == self.config.inode_type_dir:
 
-            source_parent_inode_number, source_basename = self._path_to_parent_and_name(source, cwd)
-
             i, errorcode = self.file_operations_object.link(source_basename, source_inode_number, target_inode_number)
             if i == -1:
                 return -1, errorcode
@@ -280,7 +280,4 @@ class AbsolutePathName:
 
             return 0, "SUCCESS"
 
-        # Target is symlink
-        if target_inode.inode.type == self.config.inode_type_sym:
-            logging.debug("AbsolutePathName::mv: target is a symlink")
-            return -1, "ERROR_MV_TARGET_SYMLINK"
+        return -1, "ERROR_MV_UNKNOWN"
